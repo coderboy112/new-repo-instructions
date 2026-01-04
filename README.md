@@ -1,117 +1,160 @@
-# **Git Commands to Remember**
+## Git Commands to Remember
 
-**To initialize a Folder into a git repository**
+---
 
+### Initialize a Folder into a Git Repository
+
+```bash
 git init
+```
 
-creates a hidden folder called .git which stores the data about our repo like commits, history, branches ..etc
+Creates a hidden `.git` folder which stores repository data like commits, history, branches, etc.
 
+---
 
+### Creating a README Markdown File (Optional)
 
-**Creating a Readme markdown file (Optional)**
-
+```bash
 git add README.md
+```
 
-This creates a md file that GitHub reads and shows it in the UI basically this contains your instructions about the repo.
+This creates a markdown file that GitHub reads and displays in the UI.
+It usually contains instructions or documentation about the repository.
 
+---
 
+### Adding Code Changes (Staging)
 
-**Adding the code changes (Staging)**
+**Add a specific file**
 
-git add <file name>
+```bash
+git add <file-name>
+```
 
-**For all files**
+**Add all files**
 
+```bash
 git add .
+```
 
-this stages all the files you mentioned there for the reviewing purpose before the actual commit
+Stages all files for review before committing.
 
+---
 
+### Committing the Changes
 
-**Committing the changes**
-
+```bash
 git commit -m "first commit"
+```
 
-This stores the snapshot of your work in the branch that you are currently on
+Stores a snapshot of your work in the current branch.
 
+---
 
+### Git Branch Naming Convention Change
 
-**Git naming convention changes**
-
+```bash
 git branch -M main
+```
 
-This renames the current branch name to main -M is for force rename, Usually you'd be in the master branch which the name is discouraged 
+Renames the current branch to `main`.
+`-M` force-renames the branch.
+(`master` is discouraged in modern Git practices.)
 
+---
 
+### Linking Local Repo to Remote Repo (SSH / HTTPS)
 
-**Referencing the local repo with the remote repo with ssh (works both for private and public repos)**
-
+```bash
 git remote add origin https://github.com/coderboy112/new-repo-instructions.git
+```
 
-This maps your current local repo with your remote repo so that the repo pushes to the remote correctly, here we usually use https method but for some reason i couldn't use it for the private repos
+Maps the local repository to the remote GitHub repository so pushes work correctly.
+(SSH is recommended for private repositories.)
 
+---
 
+### Pushing the Repository
 
-**Pushing the repo**
-
+```bash
 git push -u origin main
+```
 
-This pushes the local repo to the remote repo's main branch if you did not configure the branch security you could push any other branch code to the main which would do a damage to repo catastrophically so check in which repo you are on before pushing it
+Pushes the local `main` branch to the remote repository.
+Always double-check the branch before pushing to avoid accidental overwrites.
 
+---
 
+### Checking the Current Working Branch
 
-
-
-**Checking the Working Branch**
-
+```bash
 git branch
+```
 
-Lists all the local branches gives you a asterisk on the current working branch
+Lists all local branches.
+An asterisk (`*`) indicates the active branch.
 
+---
 
+### Creating a New Branch and Switching to It
 
-**Creating a new branch and switching to it**
+```bash
+git checkout -b <branch-name>
+```
 
-git checkout -b <branch name> 
+**Branch naming convention**
 
-Here branch name usually will be <working section>/<name>
+```
+feature/email
+bugfix/password
+update/update-policy
+```
 
-ex: bugfix/password, feature/email, update/update-policy
+---
 
+### Pull Request (PR)
 
+After pushing changes to your branch:
 
-After you are done with the commits and pushes to the branch you will need to raise a PR (PR: Pull Request (Basically telling that this task has been completed take my work and merge it in your codebase and update it with my work)) in the GitHub and the main person will review your changes and merge it in the main
+* Create a **Pull Request (PR)** on GitHub
+* The reviewer will review and merge your changes into `main`
 
+---
 
+### Delete a Branch After Merge
 
-After the merging done
+**Delete local branch**
 
-delete your branch using
+```bash
+git branch -d <branch-name>
+```
 
+**Delete remote branch**
 
+```bash
+git push origin --delete <branch-name>
+```
 
-**Delete the Branch (local)**
+---
 
-git branch -d <branch name>
+### Sync Local Repo with Remote Main Branch
 
-
-
-**Delete the Branch (Remote)**
-
-git push origin --delete <branch name>
-
-
-
-**Next steps**
-
+```bash
 git checkout main
-
 git pull
+```
 
-These commands will update your current local repo with the changes that are there in the remote main branch
+Updates your local `main` branch with the latest changes from the remote repository.
 
+---
 
+### Next Steps (Workflow Loop)
 
-Then the next command should be 
-creating a new branch and work on it (continues in a loop)
-
+1. Create a new branch
+2. Work on changes
+3. Commit & push
+4. Raise PR
+5. Merge
+6. Delete branch
+7. Pull latest `main`
+8. Repeat
